@@ -899,7 +899,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      /* nascosto finché i primi frame non sono stabili (evita lo sfarfallio di iOS) */
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
+    #scanner-video.ready { opacity: 1; }
 
     /* viewfinder frame */
     .scanner-frame {
@@ -2463,6 +2467,10 @@
     overlay.classList.add('open');
 
     const video = document.getElementById('scanner-video');
+    video.classList.remove('ready');
+    const mostraVideo = () => setTimeout(() => video.classList.add('ready'), 400);
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(mostraVideo);
+    setTimeout(() => video.classList.add('ready'), 1500);   // sicurezza se il callback non scatta
     video.srcObject = scannerStream;
     await video.play().catch(() => {});
 
@@ -2533,6 +2541,7 @@
     }
     const video = document.getElementById('scanner-video');
     video.srcObject = null;
+    video.classList.remove('ready');
   }
 
   function scanLoop() {
