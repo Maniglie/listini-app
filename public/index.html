@@ -893,6 +893,8 @@
     #scanner-overlay.open { display: flex; }
 
     #scanner-video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -2456,6 +2458,10 @@
       return;
     }
 
+    // Mostra l'overlay PRIMA del play(): su iOS un video avviato in un
+    // contenitore display:none può restare con le sue dimensioni native
+    overlay.classList.add('open');
+
     const video = document.getElementById('scanner-video');
     video.srcObject = scannerStream;
     await video.play().catch(() => {});
@@ -2470,6 +2476,7 @@
     } catch (e) {
       alert('BarcodeDetector non disponibile: ' + e.message);
       stopStream();
+      overlay.classList.remove('open');
       return;
     }
 
