@@ -905,6 +905,12 @@
     }
     #scanner-video.ready { opacity: 1; }
 
+    /* HUD in dissolvenza mentre la fotocamera è ancora nera */
+    @keyframes scannerHudIn { from { opacity: 0; } to { opacity: 1; } }
+    #scanner-overlay.open .scanner-topbar   { animation: scannerHudIn 0.35s ease-out both; }
+    #scanner-overlay.open .scanner-frame    { animation: scannerHudIn 0.4s ease-out 0.08s both; }
+    #scanner-overlay.open .scanner-controls { animation: scannerHudIn 0.4s ease-out 0.14s both; }
+
     /* viewfinder frame */
     .scanner-frame {
       position: absolute;
