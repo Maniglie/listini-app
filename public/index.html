@@ -403,7 +403,13 @@
       margin-bottom: 14px;
       line-height: 1.3;
       letter-spacing: -0.01em;
+      /* tap per copiare la descrizione */
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.15s ease, transform 0.1s ease;
     }
+    .article-desc:active { transform: scale(0.99); }
+    .article-desc.copied { color: #166534; }
 
     .article-meta {
       display: flex;
@@ -2342,7 +2348,7 @@
       <div class="detail-card">
         <div class="article-header">
           <div class="article-code" data-code="${esc(item.art || '')}" onclick="copiaCodiceArticolo(this)" title="Tocca per copiare">${esc(item.art || '—')}</div>
-          <div class="article-desc">${esc(item.descrizione || '—')}</div>
+          <div class="article-desc" data-code="${esc(item.descrizione || '')}" onclick="copiaCodiceArticolo(this)" title="Tocca per copiare">${esc(item.descrizione || '—')}</div>
           <div class="article-meta">
             ${item.fornitore ? `<span class="meta-tag meta-fornitore">${ICONS.building} ${esc(item.fornitore)}</span>` : ''}
             ${item.um        ? `<span class="meta-tag">${ICONS.package}  ${esc(item.um)}</span>`        : ''}
